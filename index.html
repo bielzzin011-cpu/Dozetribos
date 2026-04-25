@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loja Dozetribos | São Lourenço da Mata - PE</title>
+  <meta name="description" content="Loja de roupas Dozetribos em São Lourenço da Mata - PE. Moda com estilo, qualidade e preço justo. Av. Dr. Francisco Correia, 483 - Centro." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --dark:   #2b1e14;
+      --darker: #1a1108;
+      --gold:   #c9873a;
+      --gold-light: #e0a55a;
+      --bg:     #faf8f5;
+      --card:   #ffffff;
+      --text:   #1e140a;
+      --muted:  #7a6a5c;
+      --border: #e5ddd5;
+    }
+
+    html { scroll-behavior: smooth; background: var(--bg); }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAVBAR ─────────────────────────────────── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--darker);
+      box-shadow: 0 2px 12px rgba(0,0,0,.35);
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto;
+      padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 700;
+      color: #fff;
+    }
+    .nav-logo svg { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a {
+      font-size: .85rem; font-weight: 500;
+      color: rgba(255,255,255,.75);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .btn-insta {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--gold); color: var(--darker);
+      padding: 7px 18px; border-radius: 999px;
+      font-size: .82rem; font-weight: 700;
+      transition: opacity .2s;
+    }
+    .btn-insta:hover { opacity: .88; }
+    .hamburger {
+      display: none; background: none; border: none;
+      cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: #fff; margin: 5px 0;
+      transition: all .3s;
+    }
+    #mobile-menu {
+      display: none;
+      background: var(--darker);
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 12px 24px 20px;
+    }
+    #mobile-menu.open { display: block; }
+    #mobile-menu a {
+      display: block; padding: 10px 0;
+      font-size: .9rem; font-weight: 500;
+      color: rgba(255,255,255,.75);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      transition: color .2s;
+    }
+    #mobile-menu a:last-child { border-bottom: none; }
+    #mobile-menu a:hover { color: var(--gold); }
+    .mobile-insta {
+      display: inline-flex !important; align-items: center; gap: 6px;
+      background: var(--gold) !important; color: var(--darker) !important;
+      padding: 8px 20px !important; border-radius: 999px !important;
+      margin-top: 12px !important; font-weight: 700 !important;
+      border-bottom: none !important;
+    }
+
+    /* ── HERO ────────────────────────────────────── */
+    #inicio {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center;
+      background: var(--darker);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%; object-fit: cover; opacity: .22;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--darker) 40%, transparent);
+    }
+    .hero-side {
+      position: absolute; right: 0; top: 0;
+      height: 100%; width: 42%;
+      display: none;
+    }
+    .hero-side img {
+      width: 100%; height: 100%; object-fit: cover; opacity: .35;
+    }
+    .hero-side::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--darker), transparent);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative; z-index: 10;
+      max-width: 1100px; margin: 0 auto;
+      padding: 112px 24px 64px;
+      width: 100%;
+    }
+    .hero-inner { max-width: 560px; }
+    .badge {
+      display: inline-block;
+      background: rgba(201,135,58,.18);
+      color: var(--gold-light);
+      font-size: .72rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 999px;
+      border: 1px solid rgba(201,135,58,.3);
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 800; color: #fff;
+      line-height: 1.15; margin-bottom: 16px;
+    }
+    .hero-title span { color: var(--gold); }
+    .hero-desc {
+      color: rgba(255,255,255,.65);
+      font-size: 1rem; line-height: 1.7;
+      margin-bottom: 32px; max-width: 480px;
+    }
+    .hero-desc strong { color: #fff; }
+    .hero-btns {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 36px;
+    }
+    .btn-primary {
+      background: var(--gold); color: var(--darker);
+      padding: 13px 28px; border-radius: 999px;
+      font-size: .88rem; font-weight: 700;
+      transition: opacity .2s;
+      box-shadow: 0 4px 16px rgba(201,135,58,.35);
+    }
+    .btn-primary:hover { opacity: .88; }
+    .btn-secondary {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      color: #fff; padding: 13px 28px;
+      border-radius: 999px;
+      font-size: .88rem; font-weight: 600;
+      transition: background .2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,.18); }
+    .hero-pills {
+      display: flex; flex-wrap: wrap; gap: 18px;
+    }
+    .hero-pill {
+      display: flex; align-items: center; gap: 8px;
+      color: rgba(255,255,255,.55); font-size: .82rem;
+    }
+    .hero-pill svg { color: var(--gold); flex-shrink: 0; }
+
+    /* ── COLECAO ─────────────────────────────────── */
+    #colecao {
+      padding: 80px 24px;
+      background: var(--bg);
+    }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      display: block; text-align: center;
+      font-size: .72rem; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800; text-align: center;
+      color: var(--text); margin-bottom: 12px;
+    }
+    .section-sub {
+      text-align: center; color: var(--muted);
+      font-size: .92rem; max-width: 420px;
+      margin: 0 auto 48px;
+    }
+    .produtos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .produto-card {
+      background: var(--card);
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+      transition: box-shadow .25s;
+    }
+    .produto-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+    .produto-img {
+      position: relative; overflow: hidden;
+    }
+    .produto-img img {
+      width: 100%; aspect-ratio: 4/5; object-fit: cover;
+      transition: transform .5s;
+    }
+    .produto-card:hover .produto-img img { transform: scale(1.05); }
+    .tag-destaque {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--gold); color: var(--darker);
+      font-size: .7rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .tag-cat {
+      position: absolute; top: 12px; right: 12px;
+      background: rgba(26,17,8,.65); color: #fff;
+      font-size: .7rem; padding: 4px 10px; border-radius: 999px;
+    }
+    .produto-info {
+      padding: 12px 14px 14px;
+    }
+    .produto-nome {
+      font-weight: 600; font-size: .9rem;
+      color: var(--text); margin-bottom: 6px;
+    }
+    .produto-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .produto-preco {
+      display: flex; align-items: center; gap: 4px;
+      color: var(--gold); font-weight: 700; font-size: .9rem;
+    }
+    .produto-insta {
+      font-size: .75rem; color: var(--muted);
+      transition: color .2s;
+    }
+    .produto-insta:hover { color: var(--gold); }
+    .colecao-cta {
+      text-align: center; margin-top: 40px;
+    }
+    .btn-dark {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--dark); color: #fff;
+      padding: 13px 32px; border-radius: 999px;
+      font-size: .88rem; font-weight: 700;
+      transition: background .2s;
+    }
+    .btn-dark:hover { background: #3d2a1a; }
+
+    /* ── SOBRE ───────────────────────────────────── */
+    #sobre {
+      padding: 80px 24px;
+      background: var(--darker);
+      color: #fff;
+    }
+    .sobre-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 56px; align-items: center;
+    }
+    .sobre-img-wrap {
+      position: relative; border-radius: 20px;
+      overflow: visible;
+    }
+    .sobre-img-wrap img {
+      width: 100%; aspect-ratio: 6/7;
+      object-fit: cover; border-radius: 20px;
+      box-shadow: 0 8px 40px rgba(0,0,0,.4);
+    }
+    .sobre-float {
+      position: absolute; bottom: -20px; right: -12px;
+      background: var(--gold);
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.3);
+    }
+    .sobre-float strong {
+      display: block; font-size: 2.2rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 800; color: var(--darker);
+      line-height: 1;
+    }
+    .sobre-float span {
+      font-size: .72rem; font-weight: 700;
+      color: var(--darker); opacity: .85;
+    }
+    .sobre-label {
+      display: block; font-size: .72rem; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 14px;
+    }
+    .sobre-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800; color: #fff;
+      line-height: 1.2; margin-bottom: 20px;
+    }
+    .sobre-title span { color: var(--gold); }
+    .sobre-text {
+      color: rgba(255,255,255,.65);
+      font-size: .92rem; line-height: 1.75;
+      margin-bottom: 14px;
+    }
+    .sobre-text strong { color: #fff; }
+    .diferenciais {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; margin-top: 32px;
+    }
+    .diferencial {
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .dif-icon {
+      background: rgba(201,135,58,.18);
+      border-radius: 12px; padding: 10px;
+      flex-shrink: 0;
+    }
+    .dif-icon svg { color: var(--gold); }
+    .dif-title {
+      font-weight: 600; font-size: .85rem;
+      color: #fff; margin-bottom: 3px;
+    }
+    .dif-desc { font-size: .78rem; color: rgba(255,255,255,.55); line-height: 1.5; }
+
+    /* ── AVALIAÇÕES ──────────────────────────────── */
+    #avaliacoes {
+      padding: 80px 24px;
+      background: var(--bg);
+    }
+    .rating-badge {
+      display: inline-flex; align-items: center; gap: 14px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      margin-top: 16px;
+    }
+    .rating-num {
+      font-size: 2.8rem; font-weight: 800;
+      color: var(--text); font-family: 'Playfair Display', serif;
+      line-height: 1;
+    }
+    .stars { display: flex; gap: 2px; }
+    .stars svg { width: 18px; height: 18px; }
+    .rating-label { font-size: .75rem; color: var(--muted); margin-top: 4px; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px; margin-top: 40px;
+    }
+    .review-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.05);
+      transition: box-shadow .25s;
+    }
+    .review-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+    .review-header {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 12px;
+      margin-bottom: 12px;
+    }
+    .review-user { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 999px;
+      background: var(--darker); color: #fff;
+      font-size: .85rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .review-name {
+      font-weight: 600; font-size: .85rem;
+      color: var(--text); line-height: 1.2;
+    }
+    .review-date { font-size: .75rem; color: var(--muted); }
+    .review-text { font-size: .83rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── CONTATO ─────────────────────────────────── */
+    #contato {
+      padding: 80px 24px;
+      background: var(--darker); color: #fff;
+    }
+    .contato-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 32px; align-items: start;
+    }
+    .info-cards { display: flex; flex-direction: column; gap: 14px; }
+    .info-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 16px; padding: 18px 20px;
+      display: flex; align-items: flex-start; gap: 16px;
+    }
+    .info-icon {
+      background: rgba(201,135,58,.2);
+      border-radius: 12px; padding: 10px; flex-shrink: 0;
+    }
+    .info-icon svg { color: var(--gold); }
+    .info-label {
+      font-weight: 600; font-size: .85rem;
+      color: #fff; margin-bottom: 6px;
+    }
+    .info-text {
+      font-size: .82rem; color: rgba(255,255,255,.65);
+      line-height: 1.7;
+    }
+    .info-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      color: var(--gold); font-size: .78rem; font-weight: 500;
+      margin-top: 6px; transition: opacity .2s;
+    }
+    .info-link:hover { opacity: .8; }
+    .horarios { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+    .horario-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .8rem;
+    }
+    .horario-dia { color: rgba(255,255,255,.55); }
+    .horario-hora { font-weight: 600; color: var(--gold); }
+    .horario-hora.fechado { color: #f87171; }
+    .insta-card {
+      background: linear-gradient(135deg, #833ab4, #e1306c, #f77737);
+      border-radius: 16px; padding: 18px 20px;
+      display: flex; align-items: center; gap: 16px;
+      transition: opacity .2s;
+    }
+    .insta-card:hover { opacity: .92; }
+    .insta-icon {
+      background: rgba(255,255,255,.2);
+      border-radius: 12px; padding: 10px; flex-shrink: 0;
+    }
+    .insta-label { font-weight: 600; font-size: .85rem; color: #fff; }
+    .insta-handle { font-size: .78rem; color: rgba(255,255,255,.8); }
+    .insta-ext { margin-left: auto; color: rgba(255,255,255,.6); }
+    .map-wrap {
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.1);
+      box-shadow: 0 8px 32px rgba(0,0,0,.3);
+      min-height: 420px;
+    }
+    .map-wrap iframe { width: 100%; height: 420px; border: 0; display: block; }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    footer {
+      background: #100b06;
+      color: #fff;
+      padding: 40px 24px;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between;
+      gap: 24px;
+    }
+    .footer-logo {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700; color: #fff;
+    }
+    .footer-logo svg { color: var(--gold); }
+    .footer-city { font-size: .75rem; color: rgba(255,255,255,.35); margin-top: 2px; }
+    .footer-links {
+      display: flex; flex-wrap: wrap;
+      align-items: center; gap: 16px;
+    }
+    .footer-links a {
+      font-size: .78rem; color: rgba(255,255,255,.45);
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: #fff; }
+    .footer-insta {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.08);
+      padding: 8px 18px; border-radius: 999px;
+      font-size: .78rem; color: #fff;
+      transition: background .2s;
+    }
+    .footer-insta:hover { background: rgba(255,255,255,.15); }
+    .footer-divider {
+      max-width: 1100px; margin: 24px auto 0;
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 20px; text-align: center;
+    }
+    .footer-copy {
+      font-size: .75rem; color: rgba(255,255,255,.28);
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .heart { color: var(--gold); }
+
+    /* ── SVG helpers ─────────────────────────────── */
+    .icon { width: 20px; height: 20px; fill: none; stroke: currentColor;
+            stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .icon-sm { width: 16px; height: 16px; fill: none; stroke: currentColor;
+               stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ── RESPONSIVE ──────────────────────────────── */
+    @media (min-width: 900px) {
+      .hero-side { display: block; }
+      .hamburger { display: none; }
+      .nav-links { display: flex; }
+    }
+    @media (max-width: 899px) {
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .hero-content { padding-top: 96px; }
+      .sobre-grid { grid-template-columns: 1fr; }
+      .sobre-img-wrap { order: 2; }
+      .diferenciais { grid-template-columns: 1fr; }
+      .contato-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .produtos-grid { grid-template-columns: 1fr 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 420px) {
+      .produtos-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ NAVBAR ═══ -->
+  <header id="navbar">
+    <div class="nav-inner">
+      <a href="#inicio" class="nav-logo">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Dozetribos
+      </a>
+
+      <nav class="nav-links">
+        <a href="#inicio">Início</a>
+        <a href="#colecao">Coleção</a>
+        <a href="#sobre">Sobre Nós</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#contato">Contato</a>
+        <a class="btn-insta" href="https://www.instagram.com/loja_doze_tribos?igsh=MW5sNnZsYW1va3lsbA==" target="_blank" rel="noopener noreferrer">
+          <svg class="icon-sm" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          Instagram
+        </a>
+      </nav>
+
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div id="mobile-menu">
+      <a href="#inicio" onclick="closeMenu()">Início</a>
+      <a href="#colecao" onclick="closeMenu()">Coleção</a>
+      <a href="#sobre" onclick="closeMenu()">Sobre Nós</a>
+      <a href="#avaliacoes" onclick="closeMenu()">Avaliações</a>
+      <a href="#contato" onclick="closeMenu()">Contato</a>
+      <a class="mobile-insta" href="https://www.instagram.com/loja_doze_tribos?igsh=MW5sNnZsYW1va3lsbA==" target="_blank" rel="noopener noreferrer" onclick="closeMenu()">
+        <svg class="icon-sm" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        Instagram
+      </a>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════ HERO ════ -->
+  <section id="inicio">
+    <div class="hero-bg">
+      <img src="https://placehold.co/1920x1080?text=Loja+de+roupas+moderna+com+araras+iluminacao+elegante+ambiente+aconchegante" alt="" />
+    </div>
+
+    <div class="hero-side">
+      <img src="https://placehold.co/800x1080?text=Modelo+feminina+elegante+com+roupas+fashion+brasileiras+fundo+neutro+moda" alt="" />
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-inner">
+        <span class="badge">Loja de Roupas &middot; São Lourenço da Mata</span>
+
+        <h1 class="hero-title">
+          Moda com estilo<br>
+          <span>e personalidade</span>
+        </h1>
+
+        <p class="hero-desc">
+          Bem-vindo à <strong>Loja Dozetribos</strong> — onde a moda encontra a identidade.
+          Peças únicas para quem quer se expressar com autenticidade no dia a dia.
+        </p>
+
+        <div class="hero-btns">
+          <a class="btn-primary" href="#colecao">Ver Coleção</a>
+          <a class="btn-secondary" href="https://www.instagram.com/loja_doze_tribos?igsh=MW5sNnZsYW1va3lsbA==" target="_blank" rel="noopener noreferrer">
+            <svg class="icon-sm" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            Siga no Instagram
+          </a>
+        </div>
+
+        <div class="hero-pills">
+          <div class="hero-pill">
+            <svg class="icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Aberto &middot; Fecha às 18h
+          </div>
+          <div class="hero-pill">
+            <svg class="icon-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            (81) 3519-0274
+          </div>
+          <div class="hero-pill">
+            <svg class="icon-sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Av. Dr. Francisco Correia, 483
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ COLEÇÃO ══ -->
+  <section id="colecao">
+    <div class="section-inner">
+      <span class="section-label">Coleção Atual</span>
+      <h2 class="section-title">Peças que combinam com você</h2>
+      <p class="section-sub">Descubra nossa seleção cuidadosa de peças para todos os estilos e ocasiões.</p>
+
+      <div class="produtos-grid">
+
+        <div class="produto-card">
+          <div class="produto-img">
+            <img src="https://placehold.co/400x500?text=Blusa+casual+feminina+tecido+leve+estampa+moderna+cores+vibrantes+moda" alt="Blusa casual feminina com tecido leve e estampa moderna" />
+            <span class="tag-destaque">Novo</span>
+            <span class="tag-cat">Feminino</span>
+          </div>
+          <div class="produto-info">
+            <p class="produto-nome">Blusa Casual Feminina</p>
+            <div class="produto-bottom">
+              <span class="produto-preco">
+                <svg class="icon-sm" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                R$ 89,90
+              </span>
+              <a class="produto-insta" href="https://www.instagram.com/loja_doze_tribos?igsh=MW5sNnZsYW1va3lsbA==" target="_blank" rel="noopener noreferrer">Ver no Insta</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="produto-card">
+          <div class="produto-img">
+            <img src="https://placehold.co/400x500?text=Calca+slim+masculina+jeans+azul+corte+moderno+estilo+urbano+fashion" alt="Calça slim masculina em jeans azul com corte moderno" />
+            <span class="tag-cat">Masculino</span>
+          </div>
+          <div class="produto-info">
+            <p class="produto-nome">Calça Slim Masculina</p>
+            <div class="produto-bottom">
+              <span class="produto-preco">
+                <svg class="icon-sm" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                R$ 129,90
+              </span>
+              <a class="produto-insta" href="https://www.instagram.com/loja_doze_tribos?igsh=MW5sNnZsYW1va3lsbA==" target="_blank" rel="noopener noreferrer">Ver no Insta</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="produto-card">
+          <div class="produto-img">
+            <img src="https://placehold.co/400x500?text=Vestido+floral+feminino+estampa+tropical+colorida+moda+verao+nordeste" alt="Vestido floral feminino com estampa tropical colorida para o verão" />
+            <span class="tag-destaque">Destaque</span>
+            <span class="tag-cat">Feminino</span>
+          </div>
+          <div class="produto-info">
+            <p class="produto-nome">Vestido Floral</p>
+            <div class="produto-bottom">
+              <span class="produto-preco">
+                <svg class="icon-sm" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                R$ 149,90
+              </span>
+              <a class="produto-insta" href="https://www.instagram.com/loja_doze_tribos?igsh=MW5sNnZsYW1va3lsbA==" target="_blank" rel="noopener noreferrer">Ver no Insta</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="produto-card">
+          <div class="produto-img">
+            <img src="https://placehold.co/400x500?text=Camiseta+basica+masculina+algodao+premium+gola+redonda+cores+neutras" alt="Camiseta básica masculina em algodão premium com cores neutras" />
+            <span class="tag-cat">Masculino</span>
+          </div>
+          <div class="produto-info">
+            <p class="produto-nome">Camiseta Básica Masculina</p>
+            <div class="produto-bottom">
+              <span class="produto-preco">
+                <svg class="icon-sm" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                R$ 59,90
+              </span>
+              <a class="produto-insta" href="https://www.instagram.com/loja_doze_tribos?igsh=MW5sNnZsYW1va3lsbA==" target="_blank" rel="noopener noreferrer">Ver no Insta</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="produto-card">
+          <div class="produto-img">
+            <img src="https://placehold.co/400x500?text=Conjunto+feminino+cropped+calca+cintura+alta+tecido+canelado+moda+atual" alt="Conjunto feminino cropped e calça cintura alta em tecido canelado" />
+            <span class="tag-destaque">Novo</span>
+            <span class="tag-cat">Feminino</span>
+          </div>
+          <div class="produto-info">
+            <p class="produto-nome">Conjunto Feminino Cropped</p>
+            <div class="produto-bottom">
+              <span class="produto-preco">
+                <svg class="icon-sm" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                R$ 119,90
+              </span>
+              <a class="produto-insta" href="https://www.instagram.com/loja_doze_tribos?igsh=MW5sNnZsYW1va3lsbA==" target="_blank" rel="noopener noreferrer">Ver no Insta</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="produto-card">
+          <div class="produto-img">
+            <img src="https://placehold.co/400x500?text=Camisa+social+masculina+slim+fit+xadrez+manga+longa+visual+elegante" alt="Camisa social masculina slim fit xadrez manga longa com visual elegante" />
+            <span class="tag-cat">Masculino</span>
+          </div>
+          <div class="produto-info">
+            <p class="produto-nome">Camisa Social Masculina</p>
+            <div class="produto-bottom">
+              <span class="produto-preco">
+                <svg class="icon-sm" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                R$ 109,90
+              </span>
+              <a class="produto-insta" href="https://www.instagram.com/loja_doze_tribos?igsh=MW5sNnZsYW1va3lsbA==" target="_blank" rel="noopener noreferrer">Ver no Insta</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="colecao-cta">
+        <a class="btn-dark" href="https://www.instagram.com/loja_doze_tribos?igsh=MW5sNnZsYW1va3lsbA==" target="_blank" rel="noopener noreferrer">
+          Ver todas as peças no Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ SOBRE ════ -->
+  <section id="sobre">
+    <div class="section-inner">
+      <div class="sobre-grid">
+
+        <div class="sobre-img-wrap">
+          <img src="https://placehold.co/600x700?text=Fachada+e+interior+da+loja+Dozetribos+vitrine+roupas+ambiente+moderno+acolhedor" alt="Interior da Loja Dozetribos com vitrine de roupas e ambiente acolhedor" />
+          <div class="sobre-float">
+            <strong>10+</strong>
+            <span>Anos de Tradição</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="sobre-label">Sobre Nós</span>
+          <h2 class="sobre-title">
+            A loja que veste<br>
+            <span>São Lourenço da Mata</span>
+          </h2>
+          <p class="sobre-text">
+            A <strong>Loja Dozetribos</strong> nasceu com a missão de levar moda de qualidade e estilo
+            para o Centro de São Lourenço da Mata, em Pernambuco. Acreditamos que a roupa é uma
+            extensão da personalidade e que cada pessoa merece se sentir confiante no que veste.
+          </p>
+          <p class="sobre-text">
+            Com um mix cuidadoso de peças casuais, sociais e festivas, nossa loja oferece opções para
+            homens e mulheres que buscam qualidade com preço justo. Venha nos visitar!
+          </p>
+
+          <div class="diferenciais">
+            <div class="diferencial">
+              <div class="dif-icon">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+              </div>
+              <div>
+                <p class="dif-title">Atendimento Especial</p>
+                <p class="dif-desc">Tratamos cada cliente com atenção personalizada para encontrar o look perfeito.</p>
+              </div>
+            </div>
+            <div class="diferencial">
+              <div class="dif-icon">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H5v10a2 2 0 002 2h10a2 2 0 002-2V10h1.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg>
+              </div>
+              <div>
+                <p class="dif-title">Moda Autêntica</p>
+                <p class="dif-desc">Peças selecionadas com cuidado para refletir identidade e personalidade única.</p>
+              </div>
+            </div>
+            <div class="diferencial">
+              <div class="dif-icon">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+              </div>
+              <div>
+                <p class="dif-title">Para Todos os Estilos</p>
+                <p class="dif-desc">Masculino, feminino e unissex — temos algo especial para cada pessoa.</p>
+              </div>
+            </div>
+            <div class="diferencial">
+              <div class="dif-icon">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </div>
+              <div>
+                <p class="dif-title">Qualidade Garantida</p>
+                <p class="dif-desc">Trabalhamos apenas com tecidos e fornecedores de alta qualidade.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ AVALIAÇÕES ═ -->
+  <section id="avaliacoes">
+    <div class="section-inner">
+      <span class="section-label">Avaliações</span>
+      <h2 class="section-title">O que nossos clientes dizem</h2>
+
+      <div style="text-align:center;">
+        <div class="rating-badge" style="display:inline-flex;">
+          <span class="rating-num">5.0</span>
+          <div>
+            <div class="stars">
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="rating-label">6 avaliações no Google</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-user">
+              <div class="avatar">M</div>
+              <div>
+                <p class="review-name">Mariana Oliveira</p>
+                <p class="review-date">março de 2025</p>
+              </div>
+            </div>
+            <div class="stars" style="flex-shrink:0;">
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+          </div>
+          <p class="review-text">Simplesmente a melhor loja de roupas de São Lourenço! O atendimento é incrível, super atencioso. Encontrei peças lindas para o meu dia a dia e para ocasiões especiais. Preço justo e qualidade excelente. Recomendo demais!</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-user">
+              <div class="avatar">R</div>
+              <div>
+                <p class="review-name">Rafael Santos</p>
+                <p class="review-date">janeiro de 2025</p>
+              </div>
+            </div>
+            <div class="stars" style="flex-shrink:0;">
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+          </div>
+          <p class="review-text">Fui à Dozetribos pela primeira vez e já me tornei cliente fiel! As roupas são de ótima qualidade, variadas e com um estilo que combina comigo. A equipe é super prestativa. Vale muito a visita!</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-user">
+              <div class="avatar">F</div>
+              <div>
+                <p class="review-name">Fernanda Costa</p>
+                <p class="review-date">fevereiro de 2025</p>
+              </div>
+            </div>
+            <div class="stars" style="flex-shrink:0;">
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+          </div>
+          <p class="review-text">Amei cada detalhe da loja! Ambiente organizado, peças bem expostas e o pessoal atende com muita simpatia. Comprei um conjunto lindo que recebeu vários elogios. Volto sempre com certeza.</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-user">
+              <div class="avatar">J</div>
+              <div>
+                <p class="review-name">João Pedro Lima</p>
+                <p class="review-date">dezembro de 2024</p>
+              </div>
+            </div>
+            <div class="stars" style="flex-shrink:0;">
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+          </div>
+          <p class="review-text">Ótima loja para encontrar roupas masculinas com estilo. Variedade boa, preço razoável e atendimento de primeira. A localização no Centro é muito conveniente. Já indiquei para vários amigos!</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-user">
+              <div class="avatar">L</div>
+              <div>
+                <p class="review-name">Larissa Mendes</p>
+                <p class="review-date">abril de 2025</p>
+              </div>
+            </div>
+            <div class="stars" style="flex-shrink:0;">
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+          </div>
+          <p class="review-text">Passei na Dozetribos sem querer e saí com sacola cheia! Roupas modernas, bem cuidadas e o ambiente é super agradável. Atendimento nota 10. Com certeza voltarei para a próxima coleção.</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-user">
+              <div class="avatar">C</div>
+              <div>
+                <p class="review-name">Carlos Eduardo</p>
+                <p class="review-date">março de 2025</p>
+              </div>
+            </div>
+            <div class="stars" style="flex-shrink:0;">
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+          </div>
+          <p class="review-text">Melhor custo-benefício da região! Peças bonitas, de qualidade, com preços acessíveis. Os funcionários são muito educados e prestam assistência sem pressão. Experiência de compra excelente!</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ CONTATO ══ -->
+  <section id="contato">
+    <div class="section-inner">
+      <span class="section-label" style="color:var(--gold);">Contato &amp; Localização</span>
+      <h2 class="section-title" style="color:#fff;">Venha nos visitar</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.55);">Estamos no Centro de São Lourenço da Mata, prontos para te atender com todo o carinho.</p>
+
+      <div class="contato-grid">
+
+        <div class="info-cards">
+
+          <div class="info-card">
+            <div class="info-icon">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <p class="info-label">Endereço</p>
+              <p class="info-text">Av. Dr. Francisco Correia, 483<br>Centro — São Lourenço da Mata, PE<br>CEP: 54735-000</p>
+              <a class="info-link" href="https://www.google.com/maps/place/Av.+Dr.+Francisco+Correia,+483+-+Centro,+S%C3%A3o+Louren%C3%A7o+da+Mata+-+PE,+54735-000" target="_blank" rel="noopener noreferrer">
+                <svg class="icon-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Ver no Google Maps
+              </a>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <p class="info-label">Telefone</p>
+              <a href="tel:+558135190274" class="info-text" style="transition:color .2s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color=''">(81) 3519-0274</a>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div style="width:100%;">
+              <p class="info-label">Horário de Funcionamento</p>
+              <div class="horarios">
+                <div class="horario-row">
+                  <span class="horario-dia">Segunda a Sexta</span>
+                  <span class="horario-hora">08h às 18h</span>
+                </div>
+                <div class="horario-row">
+                  <span class="horario-dia">Sábado</span>
+                  <span class="horario-hora">08h às 17h</span>
+                </div>
+                <div class="horario-row">
+                  <span class="horario-dia">Domingo</span>
+                  <span class="horario-hora fechado">Fechado</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a class="insta-card" href="https://www.instagram.com/loja_doze_tribos?igsh=MW5sNnZsYW1va3lsbA==" target="_blank" rel="noopener noreferrer">
+            <div class="insta-icon">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </div>
+            <div>
+              <p class="insta-label">Instagram</p>
+              <p class="insta-handle">@loja_doze_tribos</p>
+            </div>
+            <svg class="icon-sm insta-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+
+        </div>
+
+        <div class="map-wrap">
+          <iframe
+            title="Localização Loja Dozetribos"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3950.2!2d-35.0322!3d-8.0008!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7ab3d46a36b3f75%3A0x123456789abcdef!2sAv.+Dr.+Francisco+Correia%2C+483+-+Centro%2C+S%C3%A3o+Louren%C3%A7o+da+Mata+-+PE!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FOOTER ═══ -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          Dozetribos
+        </div>
+        <p class="footer-city">São Lourenço da Mata — PE</p>
+      </div>
+
+      <nav class="footer-links">
+        <a href="#inicio">Início</a>
+        <a href="#colecao">Coleção</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <a class="footer-insta" href="https://www.instagram.com/loja_doze_tribos?igsh=MW5sNnZsYW1va3lsbA==" target="_blank" rel="noopener noreferrer">
+        <svg class="icon-sm" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        @loja_doze_tribos
+      </a>
+    </div>
+
+    <div class="footer-divider">
+      <p class="footer-copy">
+        &copy; 2025 Loja Dozetribos &middot; Feito com
+        <svg class="heart" width="13" height="13" viewBox="0 0 24 24" fill="#c9873a" stroke="#c9873a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        em São Lourenço da Mata
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    }
+    function closeMenu() {
+      document.getElementById('mobile-menu').classList.remove('open');
+    }
+    // Close menu when clicking outside
+    document.addEventListener('click', function(e) {
+      var menu = document.getElementById('mobile-menu');
+      var btn = document.querySelector('.hamburger');
+      if (!menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.classList.remove('open');
+      }
+    });
+  </script>
+
+</body>
+</html>
